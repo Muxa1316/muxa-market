@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>MUXA — Digital Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MUXA home">MUXA<span>®</span></a>
+      <div class="top-actions">
+        <span class="market-status"><i></i><span data-i18n="live">LIVE MARKET</span></span>
+        <button class="lang-switch" id="langSwitch" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span>01</span><span data-i18n="eyebrow">DIGITAL GOODS / OPEN MARKET</span></div>
+        <h1 data-i18n="hero">FIND<br> SOMETHING<br><em>RARE.</em></h1>
+        <div class="hero-bottom">
+          <p data-i18n="heroText">A marketplace for digital collectibles, names and numbers.</p>
+          <span class="hero-mark">MX—001<br>EST. 2026</span>
+        </div>
+        <div class="hero-rule"><span></span><span data-i18n="scroll">SCROLL TO EXPLORE</span><span></span></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div><div class="eyebrow">02 / <span data-i18n="browse">BROWSE</span></div><h2 data-i18n="categories">CATEGORIES</h2></div>
+          <span class="micro">04 TYPES</span>
+        </div>
+        <div class="category-grid" id="categoryGrid">
+          <button class="category active" data-category="all"><b>00</b><span data-i18n="allItems">ALL ITEMS</span><i>↗</i></button>
+          <button class="category" data-category="gifts"><b>01</b><span data-i18n="gifts">NFT GIFTS</span><i>↗</i></button>
+          <button class="category" data-category="usernames"><b>02</b><span data-i18n="usernames">USERNAMES</span><i>↗</i></button>
+          <button class="category" data-category="numbers"><b>03</b><span data-i18n="numbers">+888 NUMBERS</span><i>↗</i></button>
+          <button class="category" data-category="other"><b>04</b><span data-i18n="other">OTHER</span><i>↗</i></button>
+        </div>
+      </section>
+
+      <section class="section listings-section">
+        <div class="section-heading">
+          <div><div class="eyebrow">03 / <span data-i18n="theArchive">THE ARCHIVE</span></div><h2 data-i18n="marketplace">MARKETPLACE</h2></div>
+          <span class="micro" id="itemCount">03 ITEMS</span>
+        </div>
+        <div class="search-row">
+          <span>⌕</span>
+          <input id="searchInput" type="search" data-i18n-placeholder="search" placeholder="Search the market">
+          <span class="search-shortcut">↵</span>
+        </div>
+        <div class="listing-grid" id="listingGrid"></div>
+        <div class="empty-state hidden" id="emptyState" data-i18n="empty">NOTHING FOUND. TRY ANOTHER SEARCH.</div>
+      </section>
+
+      <section class="section sell-panel" id="sellPanel">
+        <div class="section-heading">
+          <div><div class="eyebrow">04 / <span data-i18n="yourMove">YOUR MOVE</span></div><h2 data-i18n="sellTitle">PUT IT UP.</h2></div>
+          <span class="micro">NO LISTING FEE</span>
+        </div>
+        <p class="muted" data-i18n="sellText">Have something worth finding? Create a listing. All listings in this demo are local and are not published to a live marketplace.</p>
+        <form id="listingForm" class="listing-form">
+          <label><span data-i18n="itemName">ITEM NAME</span><input id="itemName" required maxlength="48" placeholder="e.g. collectible username"></label>
+          <div class="form-row">
+            <label><span data-i18n="type">TYPE</span><select id="itemCategory"><option value="gifts">NFT Gift</option><option value="usernames">Username</option><option value="numbers">+888 Number</option><option value="other">Other</option></select></label>
+            <label><span data-i18n="priceTon">PRICE (TON)</span><input id="itemPrice" required type="number" min="0.01" step="0.01" placeholder="0.00"></label>
+          </div>
+          <label><span data-i18n="description">DESCRIPTION</span><textarea id="itemDescription" rows="3" maxlength="180" placeholder="Short description"></textarea></label>
+          <button class="button button-light" type="submit"><span data-i18n="createListing">CREATE DEMO LISTING</span><b>↗</b></button>
+          <div class="form-note" data-i18n="demoNote">Demo only — no asset transfer or payment is performed.</div>
+        </form>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item selected" data-view="explore"><span>⌂</span><small data-i18n="explore">EXPLORE</small></button>
+      <button class="nav-item" data-view="saved"><span>♡</span><small data-i18n="saved">SAVED</small></button>
+      <button class="nav-item" data-view="sell"><span>＋</span><small data-i18n="sell">SELL</small></button>
+      <button class="nav-item" data-view="profile"><span>◉</span><small data-i18n="profile">PROFILE</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
